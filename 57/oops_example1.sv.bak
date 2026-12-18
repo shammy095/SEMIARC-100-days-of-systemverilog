@@ -1,0 +1,33 @@
+class student;
+string name;
+int age;
+int roll_num;
+//construct
+function new(string name,int age,int roll_num);
+ this.name=name;
+ this.age=age;
+ this.roll_num=roll_num;
+endfunction
+//method
+function void display();
+$display("name=%s age=%0d rollnumber=%0d",name,age,roll_num);
+endfunction
+endclass
+
+
+module tb_oops1;
+// create an object 
+initial begin 
+student s1,s2,s3; // 3 objects are created 
+s1=new("shammy",20,95);
+s1.display();
+s2=s1; //object assignemnt
+s2.display();  
+s2.name="vamsi";
+s2.display();
+s1.display();
+s3=new("tureeya",20,75);
+s3.display();
+end
+endmodule
+
