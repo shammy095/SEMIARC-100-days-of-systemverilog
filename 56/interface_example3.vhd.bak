@@ -1,0 +1,55 @@
+interface comp_intf(input bit clk);
+logic [3:0] a,b;
+logic gt,le,eq;
+//clocking block
+clocking cb @(posedge clk);
+input gt,le,eq;
+output a,b;
+endclocking 
+//modport
+modport comp(input a,input b ,output gt,output le,output eq);
+modport tb(clocking cb);
+endinterface
+
+module comp4bit(comp_intf.comp intf);
+always_comb begin 
+intf.eq=0;
+intf.le=0;
+intf.gt=0;
+if(intf.a>intf.b)
+intf.gt=1;
+else if (intf.a<intf.b)
+intf.le=1;
+else
+intf.eq=1;
+end
+endmodule
+
+
+module tb(comp_intf.tb intf);
+initial begin 
+intf.cb.a<=4'b1010;
+intf.cb.b<=4'b1010;
+repeat(3) @(intf.cb);
+intf.cb.a<=4'b1010;
+intf.cb.b<=4'b0000;
+repeat(3) @(intf.cb);
+intf.cb.a<=4'b1010;
+intf.cb.b<=4'b1111;
+repeat(3) @(intf.cb);
+@(intf.cb);
+$monitor("a=%b b=%b gt=%b eq=%b le=%b",intf.cb.a,intf.cb.b,intf.cb.gt,intf.cb.eq,intf.cb.le);
+$finish;
+end
+endmodule
+
+module top;
+bit clk;
+comp_intf intf(clk);
+initial clk=0;
+always #5 clk=~clk;
+
+comp4bit m1(intf);
+tb m2(intf);
+end
+endmodule
