@@ -1,0 +1,38 @@
+// example for shalllow copy concept in oops 
+
+class student;
+	int id;
+	string name;
+	int marks;
+
+	function new(int id,string name,int marks);
+		this.id=id;
+		this.name=name;
+		this.marks=marks;
+	endfunction
+
+	function display();
+		$display("[%s] id=%0d marks=%0d",name,id,marks);
+	endfunction
+endclass
+
+module tb_shallowcopy;
+	student s1,s2,s3;
+      initial begin
+	s1=new(25,"raju",100);
+	display("s1");
+	s1.display();
+	s2=s1; // object assignment
+	s2.name="shammy";
+	display("s2");
+	s2.display();
+	display("s1");
+	s1.display();
+	s3=new s1;// shallow copy
+	s3.name = "vamsi";
+	display("s3");
+	s3.display();
+	display("s1");
+	s1.display();
+      end
+endmodule
